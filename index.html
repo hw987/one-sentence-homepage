@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>一句话个人主页</title>
+    <meta name="description" content="Type your name and profession, get a clean, shareable .cv-style personal homepage in seconds — no signup, no design skills. 输入名字和职业，立刻生成可分享的 .cv 风格个人主页。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="一句话个人主页 · One-Sentence Homepage" />
+    <meta property="og:description" content="Type your name and profession, get a clean, shareable .cv-style personal homepage in seconds — no signup, no design skills." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #edf0f3;
+        --surface: #ffffff;
+        --surface-2: #f4f6f8;
+        --ink: #151a21;
+        --muted: #5b6672;
+        --line: #d8dee5;
+        --accent: #1d4fd7;
+        --accent-ink: #ffffff;
+        --accent-soft: #e3ebfd;
+        --ok: #0e7c4a;
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101418;
+          --surface: #181e25;
+          --surface-2: #1f2730;
+          --ink: #eef2f6;
+          --muted: #9aa7b4;
+          --line: #2b3540;
+          --accent: #6f9bff;
+          --accent-ink: #0b1526;
+          --accent-soft: #22345c;
+          --ok: #4cc38a;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, input, select, textarea { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 56px; }
+
+      /* ---------- hero ---------- */
+      .hero { max-width: 760px; }
+      .hero h1 {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-weight: 900;
+        font-size: clamp(34px, 6vw, 56px);
+        line-height: 1.15;
+        margin: 0 0 14px;
+        letter-spacing: .01em;
+      }
+      .hero h1 .hl { color: var(--accent); }
+      .hero p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.7; }
+      .steps {
+        display: flex; flex-wrap: wrap; gap: 8px 28px;
+        margin: 22px 0 30px; padding: 0; list-style: none;
+        color: var(--muted); font-size: 14px;
+      }
+      .steps b {
+        display: inline-grid; place-items: center;
+        width: 22px; height: 22px; border-radius: 50%;
+        background: var(--accent); color: var(--accent-ink);
+        font-size: 13px; margin-right: 8px; vertical-align: -5px;
+      }
+
+      /* ---------- layout ---------- */
+      .workspace { display: grid; grid-template-columns: 400px 1fr; gap: 28px; align-items: start; }
+      @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+
+      /* ---------- editor ---------- */
+      .editor {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 22px;
+      }
+      .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; align-items: center; }
+      .presets span { font-size: 13px; color: var(--muted); margin-right: 2px; }
+      .chip-btn {
+        min-height: 38px; padding: 7px 14px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface-2);
+        font-size: 14px;
+      }
+      .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+      .field { margin-bottom: 16px; }
+      .field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 7px; }
+      .field label .opt { font-weight: 400; color: var(--muted); font-size: 13px; }
+      .field input, .field select, .field textarea {
+        width: 100%; min-height: 46px; padding: 11px 13px;
+        border: 1px solid var(--line); border-radius: 10px;
+        background: var(--surface-2); font-size: 16px;
+      }
+      .field textarea { resize: vertical; line-height: 1.6; }
+      .field input:focus, .field select:focus, .field textarea:focus {
+        outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent;
+      }
+      .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 460px) { .row2 { grid-template-columns: 1fr; } }
+      .line-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+      .line-head label { margin: 0; }
+      .gen-btn {
+        min-height: 38px; padding: 6px 14px; border-radius: 999px; border: none;
+        background: var(--accent-soft); color: var(--accent);
+        font-size: 14px; font-weight: 700;
+      }
+      .hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; line-height: 1.6; }
+      .ai-badge {
+        display: none; margin-top: 8px; padding: 5px 10px; border-radius: 999px;
+        background: var(--accent-soft); color: var(--accent);
+        font-size: 12px; font-weight: 600; width: fit-content; max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+      .ai-badge.show { display: block; }
+      .gen-btn[disabled] { opacity: .55; cursor: wait; }
+      .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .theme-btn {
+        min-height: 52px; border-radius: 12px; border: 2px solid var(--line);
+        background: var(--surface-2); padding: 8px 4px;
+        display: flex; flex-direction: column; align-items: center; gap: 5px;
+        font-size: 13px;
+      }
+      .theme-btn .dot { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(0,0,0,.18); }
+      .theme-btn[aria-pressed="true"] { border-color: var(--accent); font-weight: 700; }
+      .actions { display: grid; gap: 10px; margin-top: 22px; }
+      .btn-primary {
+        min-height: 52px; border: none; border-radius: 12px;
+        background: var(--accent); color: var(--accent-ink);
+        font-size: 16px; font-weight: 700; padding: 12px;
+      }
+      .btn-ghost {
+        min-height: 48px; border-radius: 12px;
+        border: 1px solid var(--line); background: transparent;
+        font-size: 15px; font-weight: 500; padding: 10px;
+      }
+      .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+      .toast { min-height: 22px; margin: 10px 0 0; font-size: 14px; color: var(--ok); text-align: center; }
+
+      /* ---------- preview ---------- */
+      .preview-col { position: sticky; top: 20px; }
+      @media (max-width: 900px) { .preview-col { position: static; } }
+      .browser {
+        border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; background: var(--surface);
+        box-shadow: 0 18px 44px rgba(16, 24, 40, .14);
+      }
+      .browser-bar {
+        display: flex; align-items: center; gap: 12px;
+        padding: 11px 16px; background: var(--surface-2);
+        border-bottom: 1px solid var(--line);
+      }
+      .dots { display: flex; gap: 6px; }
+      .dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); display: block; }
+      .url-pill {
+        flex: 1; text-align: center; font-size: 14px; color: var(--muted);
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 999px; padding: 6px 14px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .url-pill b { color: var(--ink); font-weight: 700; }
+
+      /* the generated homepage itself */
+      .page { padding: clamp(30px, 6vw, 64px) clamp(24px, 7vw, 72px) 40px; min-height: 520px; display: flex; flex-direction: column; transition: background .25s, color .25s; }
+      .page-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .page-domain { font-weight: 700; font-size: 15px; letter-spacing: .02em; }
+      .page-status { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; padding: 6px 12px; border-radius: 999px; }
+      .page-status i { width: 8px; height: 8px; border-radius: 50%; background: #22a06b; display: block; }
+      .avatar {
+        width: 76px; height: 76px; border-radius: 50%;
+        display: grid; place-items: center;
+        font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 34px;
+        margin: 44px 0 22px;
+      }
+      .page h2 {
+        font-family: "Noto Serif SC", "Songti SC", serif; font-weight: 900;
+        font-size: clamp(42px, 7vw, 68px); line-height: 1.12; margin: 0;
+      }
+      .page-prof { font-size: clamp(18px, 3vw, 23px); font-weight: 700; margin: 12px 0 0; }
+      .page-line { font-size: clamp(17px, 2.6vw, 20px); line-height: 1.75; margin: 20px 0 0; max-width: 34em; }
+      .page-meta { margin: 18px 0 0; font-size: 15px; }
+      .page-skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
+      .page-skills li { font-size: 14px; padding: 7px 14px; border-radius: 999px; }
+      .page-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 0; }
+      .page-links a {
+        min-height: 46px; display: inline-flex; align-items: center;
+        padding: 11px 22px; border-radius: 999px; text-decoration: none;
+        font-weight: 700; font-size: 15px;
+      }
+      .page-foot { margin-top: auto; padding-top: 48px; font-size: 13px; }
+      .preview-note { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 14px 4px 0; }
+
+      @media (prefers-reduced-motion: reduce) { .page { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <h1>一句话，生成你的<br /><span class="hl">.cv 个人主页</span></h1>
+        <p>不用写代码，不用排版。填上名字和职业，挑一句最像你的介绍，立刻得到一个能发给任何人的个人主页。</p>
+        <ol class="steps">
+          <li><b>1</b>填名字和职业</li>
+          <li><b>2</b>挑一句自我介绍</li>
+          <li><b>3</b>下载主页，发给任何人</li>
+        </ol>
+      </header>
+
+      <div class="workspace">
+        <section class="editor" aria-label="编辑你的主页">
+          <div class="presets" id="presets">
+            <span>示例（可改）</span><button type="button" class="chip-btn" id="clear-all" style="border-color:var(--accent);color:var(--accent);font-weight:700">用我的信息开始 · 清空示例</button>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="f-name">你的名字</label>
+              <input id="f-name" type="text" maxlength="24" placeholder="比如：林小满" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="f-prof">你的职业</label>
+              <input id="f-prof" type="text" maxlength="24" placeholder="比如：产品设计师" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="line-head">
+              <label for="f-line">一句话介绍</label>
+              <button type="button" class="gen-btn" id="gen-line">AI 生成一句</button>
+            </div>
+            <textarea id="f-line" rows="2" maxlength="90" placeholder="点「AI 生成一句」，也可以直接在这里写你自己的"></textarea><p class="hint">这里就是主页上显示的那一句：点「AI 生成一句」由 Nebius Token Factory 实时生成，或直接改成你自己的，预览会立刻更新。</p>
+            <div class="ai-badge" id="ai-badge" aria-live="polite"></div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="f-city">所在城市 <span class="opt">可选</span></label>
+              <input id="f-city" type="text" maxlength="20" placeholder="比如：上海" />
+            </div>
+            <div class="field">
+              <label for="f-status">当前状态</label>
+              <select id="f-status">
+                <option>开放新机会</option>
+                <option>接受自由职业委托</option>
+                <option>正在找实习</option>
+                <option>欢迎交流合作</option>
+                <option>暂不接新项目</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-skills">技能标签 <span class="opt">用逗号分隔，可选</span></label>
+            <input id="f-skills" type="text" maxlength="80" placeholder="比如：界面设计, 品牌视觉, Figma" />
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="f-email">邮箱 <span class="opt">可选</span></label>
+              <input id="f-email" type="email" maxlength="60" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="f-handle">域名名字 <span class="opt">英文或拼音</span></label>
+              <input id="f-handle" type="text" maxlength="30" placeholder="linxiaoman" autocapitalize="off" spellcheck="false" />
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="f-link1">作品链接 <span class="opt">可选</span></label>
+              <input id="f-link1" type="text" maxlength="200" placeholder="yourwork.com" autocapitalize="off" spellcheck="false" />
+            </div>
+            <div class="field">
+              <label for="f-link2">社交链接 <span class="opt">可选</span></label>
+              <input id="f-link2" type="text" maxlength="200" placeholder="github.com/you" autocapitalize="off" spellcheck="false" />
+            </div>
+          </div>
+
+          <div class="field"><label for="f-avatar">头像照片 <span class="opt">可选，不填用首字母</span></label><input id="f-avatar" type="file" accept="image/*" /></div>
+          <div class="field">
+            <label>主页配色</label>
+            <div class="themes" id="themes"></div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-primary" id="copy-share">复制分享链接</button>
+            <button type="button" class="btn-ghost" id="download">下载我的主页（HTML 文件）</button>
+            <button type="button" class="btn-ghost" id="copy-line">复制一句话介绍</button>
+          </div>
+          <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="preview-col" aria-label="主页预览">
+          <div class="browser">
+            <div class="browser-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="url-pill" id="url-pill"></span>
+            </div>
+            <div class="page" id="page"></div>
+          </div>
+          <p class="preview-note">域名只是命名建议，是否能注册请到 .cv 注册局查询。部署到任意静态托管后，点「复制分享链接」就能把当前这版主页发给朋友——链接里会带上你填的内容（包括邮箱，如果填了），不想公开的就别填。下载的 HTML 文件也可以发给任何人。</p>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      var THEMES = {
+        ink:   { label: "墨黑", bg: "#14181d", fg: "#f2f4f7", muted: "#9aa7b4", accent: "#7ea6ff", chipBg: "#232b34", chipFg: "#d7e0ea", btnBg: "#f2f4f7", btnFg: "#14181d", statusBg: "#1d2b22", statusFg: "#7fd6a8", avatarBg: "#7ea6ff", avatarFg: "#10151c" },
+        paper: { label: "纸白", bg: "#ffffff", fg: "#171c22", muted: "#5f6b77", accent: "#1d4fd7", chipBg: "#eef1f5", chipFg: "#2c3641", btnBg: "#171c22", btnFg: "#ffffff", statusBg: "#e5f4ec", statusFg: "#0e7c4a", avatarBg: "#1d4fd7", avatarFg: "#ffffff" },
+        blue:  { label: "钴蓝", bg: "#1d4fd7", fg: "#ffffff", muted: "#bcd0fb", accent: "#ffd166", chipBg: "rgba(255,255,255,.16)", chipFg: "#ffffff", btnBg: "#ffffff", btnFg: "#1d4fd7", statusBg: "rgba(255,255,255,.16)", statusFg: "#c9f2dc", avatarBg: "#ffd166", avatarFg: "#173a8f" },
+        moss:  { label: "森绿", bg: "#f2f5ee", fg: "#1c2a1e", muted: "#5d6f60", accent: "#2e7d46", chipBg: "#e2ebdb", chipFg: "#2c4530", btnBg: "#2e7d46", btnFg: "#ffffff", statusBg: "#e0f0e2", statusFg: "#22653a", avatarBg: "#2e7d46", avatarFg: "#ffffff" }
+      };
+
+      var PRESETS = [
+        { label: "设计师", name: "林小满", prof: "产品设计师", city: "上海", status: "开放新机会",
+          skills: "界面设计, 品牌视觉, Figma, 设计系统", email: "hello@linxiaoman.cv", handle: "linxiaoman",
+          link1: "", link2: "", theme: "paper" },
+        { label: "开发者", name: "陈默", prof: "独立开发者", city: "深圳", status: "接受自由职业委托",
+          skills: "TypeScript, React, Node.js, 独立产品", email: "hi@chenmo.dev", handle: "chenmo",
+          link1: "", link2: "github.com/chenmo", theme: "ink" },
+        { label: "摄影师", name: "苏晴", prof: "人像摄影师", city: "成都", status: "接受自由职业委托",
+          skills: "人像写真, 婚礼跟拍, 胶片", email: "", handle: "suqingphoto",
+          link1: "", link2: "", theme: "moss" },
+        { label: "学生", name: "王一舟", prof: "计算机专业大三学生", city: "北京", status: "正在找实习",
+          skills: "Python, 数据分析, 机器学习", email: "yizhou@university.edu", handle: "wangyizhou",
+          link1: "", link2: "github.com/wangyizhou", theme: "blue" }
+      ];
+
+      var LINE_BANK = [
+        { keys: ["indie hacker","indie","maker","founder"], lines: ["I turn wild ideas into shipped, living products.","I build small products and ship them fast.","Solo builder, learning in public."]},
+        { keys: ["product manager","product"], lines: ["I find the shortest path between user needs and business goals.","I turn fuzzy ideas into products teams can ship.","Ask why first, then decide what."]},
+        { keys: ["chemistry","teacher","educator"], lines: ["In the periodic table, I look for the next moment that glows.","I make hard ideas feel simple and warm.","Every student can learn, with the right method."]},
+        { keys: ["developer","engineer","software","java","programmer"], lines: ["I turn ideas into working code, then ship it to real users.","I build, ship, and improve in small steps.","Clean code, real users, fast feedback."]},
+        { keys: ["designer","design"], lines: ["I design simple things that solve complex problems.","Good design needs no explanation.","Between pixels and people, I find the right balance."]},
+        { keys: ["设计", "视觉", "UI", "UX"], lines: [
+          "把复杂的问题，设计成简单好用的东西。",
+          "相信好的设计不用解释——用起来顺手，就是答案。",
+          "在像素和人心之间，找那个刚刚好的位置。"
+        ]},
+        { keys: ["开发", "工程师", "程序", "前端", "后端", "全栈"], lines: [
+          "把想法写成能跑的代码，再把它交到真实用户手里。",
+          "白天写代码，晚上做自己的小产品。",
+          "相信最好的产品，是先上线、再慢慢变好的那个。"
+        ]},
+        { keys: ["产品经理", "产品"], lines: [
+          "在用户需求和商业目标之间，找那条最短的路。",
+          "把模糊的想法，变成团队能一起做出来的产品。",
+          "先问为什么，再决定做什么。"
+        ]},
+        { keys: ["摄影", "摄像"], lines: [
+          "用镜头留住那些一闪而过的真实瞬间。",
+          "拍人，也拍人和人之间的故事。",
+          "光线会变，但好的瞬间值得被留下来。"
+        ]},
+        { keys: ["写作", "编辑", "作者", "文案"], lines: [
+          "把说不清的感受，写成读得懂的文字。",
+          "相信一句话说清一件事，是一种手艺。",
+          "为复杂的话题，找到简单的说法。"
+        ]},
+        { keys: ["运营", "市场", "增长", "营销"], lines: [
+          "让好产品被更多人看见，也被真正需要它的人找到。",
+          "数据告诉我发生了什么，用户告诉我为什么。",
+          "把每一次增长，都做成可以复用的方法。"
+        ]},
+        { keys: ["学生", "在读", "实习"], lines: [
+          "还在学习，但已经开始动手做东西了。",
+          "对新事物好奇，对做成一件事认真。",
+          "把课堂上学到的，变成能展示的作品。"
+        ]},
+        { keys: ["教师", "老师", "讲师"], lines: [
+          "把难懂的知识，讲成人人都能听懂的话。",
+          "教别人之前，先把自己教会。",
+          "相信每个人都能学会，只是需要对的方法。"
+        ]},
+        { keys: ["创业", "创始人", "主理人"], lines: [
+          "从零开始，把一个想法做成一家小公司。",
+          "相信小团队也能做出让人记住的产品。",
+          "正在把热爱的事情，做成一门生意。"
+        ]},
+        { keys: ["数据", "分析"], lines: [
+          "在数字里找故事，在故事里找决策。",
+          "让每一次拍板，都有数据撑腰。",
+          "把杂乱的数据，整理成清楚的结论。"
+        ]}
+      ];
+      var GENERIC_LINES = [
+        "认真做事，也认真生活。",
+        "把手头的事做到最好，就是我的名片。",
+        "对世界好奇，对工作较真。",
+        "正在把喜欢的事情，一点点做成擅长的事情。"
+      ];
+
+      var state = { theme: "paper", lineIdx: 0, avatar: "", preset: null };
+
+      function $(id) { return document.getElementById(id); }
+      function val(id) { return $(id).value.trim(); }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function slugify(s) {
+        return s.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 30);
+      }
+      function handle() {
+        return slugify(val("f-handle")) || slugify(val("f-name")) || "yourname";
+      }
+      function linesFor(prof) {
+        for (var i = 0; i < LINE_BANK.length; i++) {
+          var bank = LINE_BANK[i];
+          for (var j = 0; j < bank.keys.length; j++) {
+            if (prof.toLowerCase().indexOf(bank.keys[j].toLowerCase()) !== -1) return bank.lines;
+          }
+        }
+        return GENERIC_LINES;
+      }
+      function normalizeUrl(u) {
+        if (!u) return "";
+        return /^https?:\/\//i.test(u) ? u : "https://" + u;
+      }
+      function linkLabel(u, fallback) {
+        var host = u.replace(/^https?:\/\//i, "").split("/")[0];
+        if (/github\.com/i.test(host)) return "GitHub";
+        if (/linkedin\.com/i.test(host)) return "LinkedIn";
+        if (/x\.com|twitter\.com/i.test(host)) return "X / Twitter";
+        if (/instagram\.com/i.test(host)) return "Instagram";
+        if (/behance\.net/i.test(host)) return "Behance";
+        if (/dribbble\.com/i.test(host)) return "Dribbble";
+        return fallback;
+      }
+
+      function collect() {
+        return {
+          name: val("f-name") || "你的名字",
+          prof: val("f-prof") || "你的职业",
+          line: val("f-line"),
+          city: val("f-city"),
+          status: $("f-status").value,
+          skills: val("f-skills").split(/[,，、]/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 8),
+          email: val("f-email"),
+          handle: handle(),
+          link1: val("f-link1"),
+          link2: val("f-link2"),
+          theme: THEMES[state.theme]
+        };
+      }
+
+      function pageHTML(d, forExport) {
+        var t = d.theme;
+        var initial = esc(d.name.charAt(0) || "你");
+        var avatarHTML = state.avatar ? '<img class="avatar" src="' + state.avatar + '" alt="" style="object-fit:cover" />' : '<div class="avatar" style="background:' + t.avatarBg + ';color:' + t.avatarFg + '">' + initial + '</div>';
+        var meta = [d.city, d.email].filter(Boolean).map(esc).join(" &nbsp;·&nbsp; ");
+        var skills = d.skills.length
+          ? '<ul class="page-skills">' + d.skills.map(function (s) {
+              return '<li style="background:' + t.chipBg + ';color:' + t.chipFg + '">' + esc(s) + "</li>";
+            }).join("") + "</ul>"
+          : "";
+        var links = "";
+        var btns = [];
+        if (d.link1) btns.push({ href: normalizeUrl(d.link1), label: linkLabel(d.link1, "我的作品") });
+        if (d.link2) btns.push({ href: normalizeUrl(d.link2), label: linkLabel(d.link2, "社交主页") });
+        if (d.email) btns.push({ href: "mailto:" + d.email, label: "发邮件给我" });
+        if (btns.length) {
+          links = '<div class="page-links">' + btns.map(function (b, i) {
+            var style = i === 0
+              ? "background:" + t.btnBg + ";color:" + t.btnFg
+              : "background:transparent;color:" + t.fg + ";border:1.5px solid " + t.muted;
+            return '<a href="' + esc(b.href) + '"' + (forExport ? ' target="_blank" rel="noopener"' : "") + ' style="' + style + '">' + esc(b.label) + "</a>";
+          }).join("") + "</div>";
+        }
+        return (
+          '<div class="page-top">' +
+            '<span class="page-domain" style="color:' + t.accent + '">' + esc(d.handle) + ".cv</span>" +
+            '<span class="page-status" style="background:' + t.statusBg + ';color:' + t.statusFg + '"><i></i>' + esc(d.status) + "</span>" +
+          "</div>" +
+          avatarHTML +
+          "<h2>" + esc(d.name) + "</h2>" +
+          '<p class="page-prof" style="color:' + t.accent + '">' + esc(d.prof) + "</p>" +
+          (d.line ? '<p class="page-line">' + esc(d.line) + "</p>" : "") +
+          (meta ? '<p class="page-meta" style="color:' + t.muted + '">' + meta + "</p>" : "") +
+          skills + links +
+          '<p class="page-foot" style="color:' + t.muted + '">© ' + new Date().getFullYear() + " " + esc(d.name) + " · " + esc(d.handle) + ".cv</p>"
+        );
+      }
+
+      function render() {
+        var d = collect();
+        var page = $("page");
+        page.style.background = d.theme.bg;
+        page.style.color = d.theme.fg;
+        page.innerHTML = pageHTML(d, false);
+        $("url-pill").innerHTML = "<b>" + esc(d.handle) + ".cv</b>";
+      }
+
+      function toast(msg) {
+        $("toast").textContent = msg;
+        window.clearTimeout(toast._t);
+        toast._t = window.setTimeout(function () { $("toast").textContent = ""; }, 3200);
+      }
+
+      function applyPreset(p) {
+        $("f-name").value = p.name;
+        $("f-prof").value = p.prof;
+        $("f-city").value = p.city;
+        $("f-status").value = p.status;
+        $("f-skills").value = p.skills;
+        $("f-email").value = p.email;
+        $("f-handle").value = p.handle;
+        $("f-link1").value = p.link1;
+        $("f-link2").value = p.link2;
+        state.theme = p.theme; state.preset = p; state.avatar = ""; var av=$("f-avatar"); if(av) av.value="";
+        state.lineIdx = 0;
+        $("f-line").value = linesFor(p.prof)[0];
+        syncThemeButtons();
+        render();
+      }
+
+      function syncThemeButtons() {
+        var btns = $("themes").children;
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].setAttribute("aria-pressed", btns[i].dataset.theme === state.theme ? "true" : "false");
+        }
+      }
+
+      /* presets */
+      PRESETS.forEach(function (p) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip-btn";
+        b.textContent = p.label;
+        b.addEventListener("click", function () { applyPreset(p); });
+        $("presets").appendChild(b);
+      });
+
+      /* themes */
+      Object.keys(THEMES).forEach(function (key) {
+        var t = THEMES[key];
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "theme-btn";
+        b.dataset.theme = key;
+        b.setAttribute("aria-pressed", "false");
+        b.innerHTML = '<span class="dot" style="background:' + t.bg + '"></span>' + t.label;
+        b.addEventListener("click", function () {
+          state.theme = key;
+          syncThemeButtons();
+          render();
+        });
+        $("themes").appendChild(b);
+      });
+
+      /* start with my info: clear example leftovers */
+      function clearExample(keepNameProf) {
+        ["f-city","f-skills","f-email","f-handle","f-link1","f-link2"].forEach(function(id){ $(id).value=""; });
+        if (!keepNameProf) { $("f-name").value=""; $("f-prof").value=""; $("f-line").value=""; }
+        state.preset = null; state.avatar=""; $("f-avatar").value="";
+        render();
+      }
+      $("clear-all").addEventListener("click", function(){ clearExample(false); $("f-name").focus(); toast("示例已清空，填你的名字和职业就行。"); });
+      ["f-name","f-prof"].forEach(function(id){
+        $(id).addEventListener("input", function(){
+          if (state.preset && (val("f-name")!==state.preset.name || val("f-prof")!==state.preset.prof)) {
+            var lineWasPreset = linesFor(state.preset.prof).indexOf(val("f-line")) !== -1;
+            ["f-city","f-skills","f-email","f-handle","f-link1","f-link2"].forEach(function(fid){ $(fid).value=""; });
+            if (lineWasPreset) $("f-line").value = linesFor(val("f-prof"))[0];
+            state.preset = null;
+            toast("已清掉示例的城市、邮箱和链接，剩下都是你的。");
+          }
+        });
+      });
+      $("f-avatar").addEventListener("change", function(){
+        var f = this.files && this.files[0]; if(!f) return;
+        var r = new FileReader();
+        r.onload = function(){ state.avatar = r.result; render(); };
+        r.readAsDataURL(f);
+      });
+
+      /* live editing */
+      ["f-name", "f-prof", "f-line", "f-city", "f-status", "f-skills", "f-email", "f-handle", "f-link1", "f-link2"]
+        .forEach(function (id) {
+          $(id).addEventListener("input", render);
+          $(id).addEventListener("change", render);
+        });
+
+      /* one-liner generator: Nebius Token Factory first, local bank fallback */
+      function localLine() {
+        var lines = linesFor(val("f-prof"));
+        state.lineIdx = (state.lineIdx + 1) % lines.length;
+        if ($("f-line").value.trim() === lines[state.lineIdx]) {
+          state.lineIdx = (state.lineIdx + 1) % lines.length;
+        }
+        return lines[state.lineIdx];
+      }
+      function showBadge(text) {
+        var badge = $("ai-badge");
+        badge.textContent = text;
+        badge.className = "ai-badge show";
+      }
+      $("gen-line").addEventListener("click", function () {
+        var btn = $("gen-line");
+        if (btn.disabled) return;
+        btn.disabled = true;
+        btn.textContent = "生成中…";
+        fetch("/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: val("f-name"), profession: val("f-prof"),
+            city: val("f-city"), skills: val("f-skills")
+          })
+        }).then(function (r) {
+          if (!r.ok) throw new Error("ai unavailable");
+          return r.json();
+        }).then(function (data) {
+          $("f-line").value = data.line;
+          var parts = ["⚡ " + data.model, data.latency_ms + " ms"];
+          if (data.tokens) {
+            parts.push(data.tokens + " tokens");
+            if (data.latency_ms > 0) {
+              parts.push(Math.round(data.tokens / (data.latency_ms / 1000)) + " tok/s");
+            }
+          }
+          showBadge(parts.join(" · ") + " · Nebius Token Factory");
+          render();
+        }).catch(function () {
+          $("f-line").value = localLine();
+          showBadge("本地词库生成（AI 暂不可用）");
+          render();
+        }).finally(function () {
+          btn.disabled = false;
+          btn.textContent = "AI 生成一句";
+        });
+      });
+
+      /* copy helper */
+      function copyText(text, doneMsg) {
+        function done() { toast(doneMsg); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); }
+          catch (e) { toast("复制失败，请长按选中文字手动复制。"); }
+          document.body.removeChild(ta);
+        }
+      }
+
+      /* copy intro */
+      $("copy-line").addEventListener("click", function () {
+        var d = collect();
+        var text = "我是" + d.name + "，" + d.prof + "。" + (d.line || "") + " " + d.handle + ".cv";
+        copyText(text, "一句话介绍已复制，可以粘贴到任何地方。");
+      });
+
+      /* share link: current homepage encoded in the URL, no account or storage */
+      var SHARE_FIELDS = [
+        ["n", "f-name"], ["p", "f-prof"], ["l", "f-line"], ["c", "f-city"],
+        ["k", "f-skills"], ["e", "f-email"], ["h", "f-handle"],
+        ["w", "f-link1"], ["x", "f-link2"]
+      ];
+      $("copy-share").addEventListener("click", function () {
+        var q = new URLSearchParams();
+        SHARE_FIELDS.forEach(function (pair) {
+          var v = val(pair[1]);
+          if (v) q.set(pair[0], v);
+        });
+        q.set("s", $("f-status").value);
+        q.set("t", state.theme);
+        var base = location.origin && location.origin !== "null"
+          ? location.origin + location.pathname
+          : location.href.split(/[?#]/)[0];
+        var url = base + "?" + q.toString();
+        copyText(url, "分享链接已复制，朋友打开就能看到这版主页。");
+      });
+
+      function applyShareParams() {
+        var q = new URLSearchParams(location.search);
+        if (!q.has("n") && !q.has("p")) return false;
+        SHARE_FIELDS.forEach(function (pair) {
+          var v = q.get(pair[0]);
+          if (v !== null) $(pair[1]).value = v.slice(0, 200);
+        });
+        var status = q.get("s");
+        var opts = $("f-status").options;
+        for (var i = 0; i < opts.length; i++) {
+          if (opts[i].value === status) $("f-status").value = status;
+        }
+        if (THEMES[q.get("t")]) state.theme = q.get("t");
+        syncThemeButtons();
+        render();
+        return true;
+      }
+
+      /* download standalone homepage */
+      $("download").addEventListener("click", function () {
+        var d = collect();
+        var t = d.theme;
+        var css =
+          "*{box-sizing:border-box}body{margin:0;background:" + t.bg + ";color:" + t.fg + ";" +
+          "font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}" +
+          ".page{max-width:880px;margin:0 auto;padding:56px 28px 44px;min-height:100vh;display:flex;flex-direction:column}" +
+          ".page-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}" +
+          ".page-domain{font-weight:700;font-size:15px}" +
+          ".page-status{display:inline-flex;align-items:center;gap:7px;font-size:13px;padding:6px 12px;border-radius:999px}" +
+          ".page-status i{width:8px;height:8px;border-radius:50%;background:#22a06b;display:block}" +
+          ".avatar{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-family:'Noto Serif SC','Songti SC',serif;font-weight:900;font-size:34px;margin:44px 0 22px}" +
+          "h2{font-family:'Noto Serif SC','Songti SC',serif;font-weight:900;font-size:clamp(42px,8vw,68px);line-height:1.12;margin:0}" +
+          ".page-prof{font-size:clamp(18px,3vw,23px);font-weight:700;margin:12px 0 0}" +
+          ".page-line{font-size:clamp(17px,2.6vw,20px);line-height:1.75;margin:20px 0 0;max-width:34em}" +
+          ".page-meta{margin:18px 0 0;font-size:15px}" +
+          ".page-skills{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}" +
+          ".page-skills li{font-size:14px;padding:7px 14px;border-radius:999px}" +
+          ".page-links{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 0}" +
+          ".page-links a{min-height:46px;display:inline-flex;align-items:center;padding:11px 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}" +
+          ".page-foot{margin-top:auto;padding-top:48px;font-size:13px}";
+        var html =
+          "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\" />\n" +
+          "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n" +
+          "<title>" + esc(d.name) + " · " + esc(d.prof) + "</title>\n" +
+          "<meta name=\"description\" content=\"" + esc(d.line || (d.name + "，" + d.prof)) + "\" />\n" +
+          "<style>" + css + "</style>\n</head>\n<body>\n<main class=\"page\">" +
+          pageHTML(d, true) +
+          "</main>\n</body>\n</html>\n";
+        var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = d.handle + ".html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+        toast("主页已下载：" + d.handle + ".html，发给任何人都能打开。");
+      });
+
+      if (!applyShareParams()) applyPreset(PRESETS[0]);
+    </script>
+  </body>
+</html>
